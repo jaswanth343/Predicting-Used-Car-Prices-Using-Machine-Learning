@@ -1,192 +1,128 @@
-PART 1: READY-TO-PASTE GITHUB README.md
+# 🚗 Predicting Used Car Prices Using Machine Learning
+### End-to-End Regression & Business Analytics Project  
+**By Jaswanth Reddy Lanka | MSBA @ UMass Amherst**
 
-You can copy everything below and paste it directly into your GitHub repo.
+---
 
-🚗 Predicting Used Car Prices Using Machine Learning
-📊 End-to-End Regression & Business Analytics Project
+## 📌 Project Overview
+Used car prices vary widely due to differences in vehicle specifications, performance, and market conditions. This project builds a **data-driven pricing engine** that predicts used car market value and identifies the **key drivers** influencing price.
 
-By Jaswanth Reddy Lanka | MSBA @ UMass Amherst
+I developed and compared multiple regression models — **OLS Regression, Random Forest, and XGBoost** — to deliver accurate predictions and actionable business insights for buyers, sellers, dealerships, and online marketplaces.
 
-📌 Project Overview
+---
 
-Used car pricing is influenced by a complex mix of vehicle specifications, performance factors, and market characteristics. The goal of this project was to build a data-driven pricing engine that can accurately estimate a car’s market value and identify the key drivers of used car prices.
+## 🎯 Objectives
+- Identify the most influential factors affecting used car prices  
+- Develop machine learning regression models to predict market value  
+- Evaluate model performance for accuracy and reliability  
+- Provide insights to support fair and informed pricing decisions  
 
-In this project, I developed and compared multiple regression models — OLS Regression, Random Forest, and XGBoost — to predict used car prices and generate actionable business insights for buyers, sellers, and dealerships.
+---
 
-This project demonstrates a full analytics workflow:
+## 🗂 Dataset Overview
+- **205 entries** with **26 variables** describing used cars  
+- Includes: engine specs, fuel type, horsepower, dimensions, mileage, and drivetrain  
+- Contains numerical + categorical variables (encoded for modeling)  
+- Target variable: **Price** (also transformed to `Log_Price` to reduce skewness)
 
-Exploratory Data Analysis
+---
 
-Feature engineering
+## 🔍 Exploratory Data Analysis (EDA)
+Key steps:
+- Univariate analysis for numerical and categorical variables  
+- Checked skewness of **Price** and applied **log transformation**  
+- Bivariate analysis to understand relationships with price  
+- Correlation analysis for key predictors  
 
-Statistical modeling
+### Key findings:
+✅ **Strong positive drivers:** curb weight, engine size, horsepower, car width/volume  
+✅ **Strong negative drivers:** city MPG & highway MPG (fuel efficiency)  
+✅ Larger, heavier, more powerful cars typically cost more.
 
-Machine learning
+---
 
-Model evaluation
+## 🧠 Feature Engineering
+Created meaningful features to improve prediction:
+- **CarVolume** = Length × Width × Height  
+- **PowerToWeight** = Horsepower / CurbWeight  
+- **AvgMileage** = (CityMPG + HighwayMPG) / 2  
 
-Business interpretation
+Categorical handling:
+- Binary mapping for 2-category variables (FuelType, Aspiration, EngineLocation, etc.)  
+- One-hot encoding for multi-category variables (CarBody, DriveWheel, EngineType, FuelSystem, etc.)  
+- Used `drop_first=True` to avoid dummy variable trap  
 
-🎯 Business Objectives
+Multicollinearity handling:
+- Performed **VIF analysis**  
+- Dropped high-VIF variables to stabilize regression coefficients  
 
-Identify the most influential factors affecting used car prices
+---
 
-Build reliable machine learning regression models
+## 🤖 Models Built & Evaluated
 
-Compare linear vs ensemble approaches
+### 1) OLS Regression (Baseline - Statistical Model)
+- Strong explanatory power (R² ≈ 0.89)
+- Best for interpretability & identifying significant features
 
-Deliver insights to support fair pricing, inventory valuation, and decision-making
+### 2) Random Forest Regressor
+- Captures non-linear relationships
+- Strong predictive performance with slight overfitting
 
-🗂 Dataset Overview
+### 3) XGBoost Regressor ✅ (Best Model)
+- Best test performance (lowest RMSE / MAE / MAPE)
+- Strong generalization on unseen data
+- Most reliable for real-world price estimation
 
-205 vehicles, 26 features
+---
 
-Numerical: engine size, horsepower, mileage, dimensions, curb weight
+## 📊 Model Comparison (Summary)
+| Model | Strength | Limitation |
+|------|----------|------------|
+| OLS Regression | Interpretability + strong baseline | Weak for non-linear patterns |
+| Random Forest | Handles non-linear relationships well | Can slightly overfit |
+| **XGBoost (Best)** | Highest predictive accuracy | Requires tuning |
 
-Categorical: fuel type, drivetrain, body style, engine type, cylinders
+✅ **Best Overall Model: XGBoost**
 
-Target variable: Price
+---
 
-The dataset is clean, well-structured, and suitable for regression modeling.
+## 💡 Key Insights (What drives used car prices?)
+- **Power & performance:** Horsepower and PowerToWeight strongly increase price  
+- **Vehicle size:** CarVolume and CurbWeight are major drivers  
+- **Mileage effect:** Higher AvgMileage decreases resale value  
+- **Configuration factors:** Engine location, cylinder count, drivetrain type impact pricing  
 
+---
 
-Predicting Used Car Prices (1)
+## 💼 Business Value
+This project can help:
+- Dealerships optimize **inventory valuation**  
+- Marketplaces offer **real-time price estimation tools**  
+- Buyers/sellers negotiate using **data-driven pricing justification**  
+- Businesses improve forecasting of **revenue and demand**  
 
-🔍 Exploratory Data Analysis
+---
 
-Key analysis performed:
+## 🚀 Future Improvements
+- Expand dataset with more listings and regions  
+- Add real-world factors (accidents, owner count, brand reputation)  
+- Hyperparameter tuning (Grid Search / Bayesian Optimization)  
+- Explore stacking/blending models for higher accuracy  
+- Add time-based trends for dynamic pricing  
 
-Distribution analysis of all numerical and categorical features
+---
 
-Detection of skewness and outliers
+## 🛠 Tech Stack
+**Python | Pandas | NumPy | Scikit-learn | Statsmodels | XGBoost | Matplotlib | Seaborn**
 
-Log transformation of Price to stabilize variance
+---
 
-Correlation and bivariate analysis
+## 📌 Author
+**Jaswanth Reddy Lanka**  
+MSBA Candidate @ UMass Amherst | Data Analyst / Aspiring Data Scientist  
 
-📈 Important insights from EDA:
+🔗 LinkedIn: https://www.linkedin.com/in/jaswanth-reddy-lanka/  
+🔗 GitHub: https://github.com/jaswanth343
 
-Strong positive drivers: curb weight, engine size, horsepower, car volume
-
-Strong negative drivers: city & highway mileage
-
-Larger, heavier, more powerful vehicles consistently command higher prices.
-
-🧠 Feature Engineering
-
-To improve predictive power, I engineered several new business-meaningful features:
-
-CarVolume = Length × Width × Height
-
-PowerToWeight ratio = Horsepower / Curb Weight
-
-AvgMileage = (City MPG + Highway MPG) / 2
-
-Categorical variables were encoded using:
-
-Binary mapping
-
-One-hot encoding
-
-Multicollinearity was treated using VIF analysis to stabilize regression performance.
-
-🤖 Models Built
-1. OLS Linear Regression (Statistical Baseline)
-
-R² ≈ 0.89
-
-Used for interpretability and inference
-
-Confirmed key price drivers such as:
-
-Engine location
-
-Power-to-weight
-
-Car volume
-
-Cylinder configuration
-
-Mileage
-
-2. Random Forest Regressor
-
-Captured non-linear relationships
-
-Low training error, good generalization
-
-3. XGBoost Regressor ✅ (Best Model)
-
-Best overall performance
-
-Lowest RMSE, MAE, and MAPE
-
-Strong ability to model complex feature interactions
-
-predicting_used_car_prices_thro…
-
-🏆 Model Performance Summary
-Model	Strengths
-OLS Regression	High interpretability, strong baseline
-Random Forest	Robust non-linear modeling
-XGBoost (Best)	Highest predictive accuracy & generalization
-
-XGBoost emerged as the most reliable pricing engine.
-
-💡 Key Business Insights
-
-Vehicle size and power dominate pricing
-
-Mileage significantly reduces market value
-
-Drivetrain and engine placement affect premium positioning
-
-Body type and fuel systems influence depreciation
-
-💼 Business Value
-
-This solution can support:
-
-✔ Dealership inventory valuation
-
-✔ Fair and transparent customer pricing
-
-✔ Real-time valuation tools for marketplaces
-
-✔ Revenue forecasting and pricing optimization
-
-✔ Data-driven acquisition strategy
-
-🚀 Future Improvements
-
-Larger multi-year dataset
-
-Regional pricing adjustment
-
-Hyperparameter optimization
-
-Stacked ensemble models
-
-Integration into a web-based pricing app
-
-🛠 Tech Stack
-
-Python | Pandas | NumPy | Scikit-learn | Statsmodels | XGBoost | Seaborn | Matplotlib | Feature Engineering | Regression | Machine Learning
-
-📂 Project Structure
-
-Notebook / Python scripts
-
-Cleaned datasets
-
-Visualizations
-
-Business summary
-
-🔗 Author
-
-Jaswanth Reddy Lanka
-MSBA Candidate – UMass Amherst
-Aspiring Data Analyst / Data Scientist
-
-🔗 LinkedIn: https://www.linkedin.com/in/jaswanth-reddy-lanka/
+---
+⭐ If you found this useful, feel free to star the repo and connect with me on LinkedIn!
